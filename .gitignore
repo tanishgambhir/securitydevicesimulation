@@ -1,0 +1,10 @@
+# OS / editor cruft
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Node (only if you ever add tooling)
+node_modules/
+
+# Local scratch
+*.log

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Handheld Security Scanner — Electromagnetic Induction in Action</title>
+<link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+
+<div id="stage">
+  <!-- ACT 1: 2D SVG cinematic -->
+  <div id="act1" class="scene">
+    <svg id="act1-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+
+  <!-- ACT 2: 3D Three.js explainer -->
+  <div id="act2" class="scene">
+    <canvas id="act2-canvas"></canvas>
+  </div>
+</div>
+
+<!-- Tiny act badge (top-left) -->
+<div id="act-badge"></div>
+
+<!-- Small formula label that can sit near the coil in Act 2 -->
+<div id="coil-label"></div>
+
+<!-- Act 2 interactive control: slim, bottom-anchored, sits ABOVE the bar -->
+<div id="lab-controls">
+  <label for="dist-slider">Metal object distance</label>
+  <input type="range" id="dist-slider" min="0" max="100" value="32">
+  <span class="hint">drag the object in the scene, or use this slider</span>
+</div>
+
+<!-- Small "click to continue" prompt -->
+<div id="click-prompt"></div>
+
+<!-- THE slim bottom dialogue / subtitle bar (shared by both acts) -->
+<div id="dialogue-bar">
+  <span id="dlg-speaker"></span>
+  <div id="dlg-text"></div>
+  <button id="dlg-next">Next ▸</button>
+</div>
+
+<!-- Fade-to-black used for the smooth Act 1 -> Act 2 hand-off -->
+<div id="fader"></div>
+
+<!-- Start overlay -->
+<div id="overlay">
+  <h1>Handheld Security Scanner<br>Electromagnetic Induction in Action</h1>
+  <p>A two-act interactive demo for CBSE Class 12 Physics. Act 1 is a short animated
+     scene at a mall security gate; Act 2 is a 3D explainer of how the scanner detects
+     metal using Faraday's law and Lenz's law. Sound is used — turn your volume on.</p>
+  <button class="start-btn" id="start-btn">▶ Begin</button>
+  <p id="load-error">Note: Act 2 needs Three.js (loaded from a CDN, with a local
+     <b>/vendor</b> fallback). Act 1 works fully offline with no libraries.</p>
+</div>
+
+<!-- ==========================================================================
+     Three.js loader — CDN first, then local /vendor fallback for the exam room.
+     Act 1 needs NO external library, so this only matters for Act 2.
+     To vendor locally: download three.min.js (r128) into a /vendor folder.
+     =========================================================================-->
+<script>
+(function () {
+  var THREE_SOURCES = [
+    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+    'https://unpkg.com/three@0.128.0/build/three.min.js',
+    'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+    'vendor/three.min.js'   // <-- local offline fallback
+  ];
+  var loaded = false;
+  window.__loadThree = function (cb) {
+    if (window.THREE) { cb(true); return; }
+    var i = 0;
+    (function tryNext() {
+      if (i >= THREE_SOURCES.length) { cb(false); return; }
+      var s = document.createElement('script');
+      s.src = THREE_SOURCES[i++];
+      s.onload = function () { loaded = true; cb(!!window.THREE); };
+      s.onerror = tryNext;
+      document.head.appendChild(s);
+    })();
+  };
+})();
+</script>
+
+<!-- Application scripts (order matters) -->
+<script src="js/tween.js?v=6"></script>
+<script src="js/dialogue.js?v=6"></script>
+<script src="js/act1-scene.js?v=6"></script>
+<script src="js/act2-scene.js?v=6"></script>
+<script src="js/main.js?v=6"></script>
+</body>
+</html>
